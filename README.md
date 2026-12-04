@@ -46,6 +46,9 @@ with `write` (whether the command has an effect, e.g. sends a message).
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) js-controller 8 lists the port of the webhook server as used by the instance only in the webhook mode, and the port the server really got. Before, the port was listed in the polling mode as well, in which the adapter opens no port
+
 ### 6.6.1 (2026-11-26)
 - (@GermanBluefox) Updated packages, especially `node-telegram-bot-api` to 2.5.0: stopping the adapter while a message is processed no longer makes Telegram deliver this message again after the restart
 

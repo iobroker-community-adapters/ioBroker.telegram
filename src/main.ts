@@ -56,6 +56,7 @@ import type {
 import { detectMediaTypeFromName, iobUriFromString, isIobUri, mimeToMediaType } from './iobUri';
 import { COMMANDS, HELP } from './help';
 import { createProxiedFetch, createProxyDispatcher } from './proxy';
+import { registerTcpPort } from './usedResources';
 
 const systemLang2CallMe: Record<string, string> = {
     en: 'en-GB-Standard-A',
@@ -588,7 +589,11 @@ class Telegram extends Adapter {
                                 !this.config.bind || this.config.bind === '0.0.0.0'
                                     ? undefined
                                     : this.config.bind || undefined,
-                                () => (serverListening = true),
+                                () => {
+                                    serverListening = true;
+                                    // only after the port was really opened, so js-controller 8 shows it as used
+                                    void registerTcpPort(this, port, this.config.bind);
+                                },
                             );
                             this.log.info(`https server listening on port ${port}`);
 
