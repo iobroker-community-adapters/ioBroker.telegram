@@ -185,6 +185,7 @@
     ],
     "platform": "Javascript/Node.js",
     "mode": "daemon",
+    "declareUsedResources": true,
     "messagebox": true,
     "supportedMessages": {
       "custom": true,
