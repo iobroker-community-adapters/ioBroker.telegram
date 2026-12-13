@@ -12,7 +12,7 @@
     "devDependencies": {
         "@emotion/react": "^11.14.0",
         "@emotion/styled": "^11.14.1",
-        "@iobroker/gui-components": "^10.4.9",
+        "@iobroker/gui-components": "^10.4.10",
         "@iobroker/json-config": "^10.1.25",
         "@module-federation/runtime": "2.9.4",
         "@module-federation/vite": "1.25.1",
