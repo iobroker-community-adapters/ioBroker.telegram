@@ -46,6 +46,9 @@ with `write` (whether the command has an effect, e.g. sends a message).
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (@GermanBluefox) Reports to the system health of admin 8.4: a token that Telegram rejects, another program that uses the same bot, a bot that everyone can use, repeated wrong passwords and users or chats that the bot cannot reach
+
 ### 6.6.2 (2026-12-04)
 - (@GermanBluefox) js-controller 8 lists the port of the webhook server as used by the instance only in the webhook mode, and the port the server really got. Before, the port was listed in the polling mode as well, in which the adapter opens no port
 

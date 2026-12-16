@@ -190,7 +190,8 @@
     "supportedMessages": {
       "custom": true,
       "notifications": true,
-      "help": true
+      "help": true,
+      "health": true
     },
     "readme": "https://github.com/iobroker-community-adapters/ioBroker.telegram/blob/master/README.md",
     "loglevel": "info",
