@@ -24,7 +24,7 @@
         "@iobroker/gui-components": "^10.4.9",
         "@iobroker/javascript-rules-dev": "^1.1.0",
         "@iobroker/types": "^7.2.5",
-        "@module-federation/runtime": "2.9.4",
+        "@module-federation/runtime": "2.9.7",
         "@module-federation/vite": "1.25.1",
         "@mui/material": "^9.6.0",
         "@mui/styles": "^6.4.8",
