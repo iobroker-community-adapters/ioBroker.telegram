@@ -57,6 +57,7 @@ import { detectMediaTypeFromName, iobUriFromString, isIobUri, mimeToMediaType } 
 import { COMMANDS, HELP } from './help';
 import { createProxiedFetch, createProxyDispatcher } from './proxy';
 import { registerTcpPort } from './usedResources';
+import { healthFindings, POLLING_CONFLICT_WINDOW_MS, recentTimes, WRONG_PASSWORD_WINDOW_MS } from './health';
 
 const systemLang2CallMe: Record<string, string> = {
     en: 'en-GB-Standard-A',
@@ -258,6 +259,14 @@ class Telegram extends Adapter {
      * persisting conflict rather than a one-off race.
      */
     private pollingConflictCount = 0;
+    /** The times of the recent `getUpdates` 409 (Conflict) answers, for the system health of admin */
+    private pollingConflicts: number[] = [];
+    /** Telegram answered 401 (Unauthorized): the token is not accepted. Cleared as soon as the connection works */
+    private tokenRejected = false;
+    /** The times of the wrong passwords of the last 24 hours per telegram user ID, for the system health of admin */
+    private readonly wrongPasswords: Record<string, { name: string; times: number[] }> = {};
+    /** The chats that telegram does not deliver to (403, e.g. the user blocked the bot), until a message goes through */
+    private readonly blockedChats = new Set<string>();
     /**
      * Whether a webhook is currently active. Used to improve error messages when a 409 conflict occurs
      * during polling (if a webhook is active, the 409 is likely due to the failed webhook cleanup).
@@ -350,6 +359,11 @@ class Telegram extends Adapter {
                 if (obj.callback) {
                     this.sendTo(obj.from, obj.command, { help: HELP, commands: COMMANDS }, obj.callback);
                 }
+            } else if (obj.command === 'getHealth') {
+                // The system health of admin asks what is wrong now: answered from memory
+                if (obj.callback) {
+                    this.sendTo(obj.from, obj.command, this.getHealthFindings(), obj.callback);
+                }
             } else if (obj.command === 'adminuser') {
                 let adminUserData: Users;
                 this.getState('communicate.users', (err, state) => {
@@ -438,6 +452,37 @@ class Telegram extends Adapter {
                 this.processMessage(obj).catch(err => this.log.error(err));
             }
         }
+    }
+
+    /** What is wrong now, for the system health of admin (message `getHealth`) */
+    getHealthFindings(): ReturnType<typeof healthFindings> {
+        const now = Date.now();
+        for (const [id, entry] of Object.entries(this.wrongPasswords)) {
+            entry.times = recentTimes(entry.times, WRONG_PASSWORD_WINDOW_MS, now);
+            if (!entry.times.length) {
+                delete this.wrongPasswords[id];
+            }
+        }
+        return healthFindings(
+            {
+                pollingConflicts: this.pollingConflicts,
+                tokenRejected: this.tokenRejected,
+                password: this.config.password,
+                doNotAcceptNewUsers: !!this.config.doNotAcceptNewUsers,
+                wrongPasswords: this.wrongPasswords,
+                // a deleted user is no longer reported
+                blockedChats: [...this.blockedChats]
+                    .filter(id => this.storedUsers[id] || this.storedChats[id])
+                    .map(id => ({
+                        id,
+                        name: this.storedUsers[id]
+                            ? (this.config.useUsername && this.storedUsers[id].userName) ||
+                              this.storedUsers[id].firstName
+                            : this.storedChats[id].title,
+                    })),
+            },
+            now,
+        );
     }
 
     /**
@@ -944,6 +989,7 @@ class Telegram extends Adapter {
                     this.connectionState(true, errorCounter > 0);
                 })
                 .catch(error => {
+                    this.checkTokenRejected(error);
                     if (errorCounter % 10 === 0) {
                         this.log.error(`getMe (reconnect #${errorCounter}) Error:${error}`);
                     }
@@ -955,8 +1001,12 @@ class Telegram extends Adapter {
                 });
         };
 
-        if (connected && logSuccess) {
-            this.log.info('getMe (reconnect): Success');
+        if (connected) {
+            // telegram answered: the token is accepted
+            this.tokenRejected = false;
+            if (logSuccess) {
+                this.log.info('getMe (reconnect): Success');
+            }
         }
         if (this.isConnected !== connected) {
             this.isConnected = connected;
@@ -1790,8 +1840,13 @@ class Telegram extends Adapter {
     executeSending(action: () => Promise<any>, options: SendOptions, resolve: (value: string) => void): void {
         // create an empty object, to store chat id and message id of successfully sent messages
         const messageIds: MessageIds = {};
+        // taken now: sending to all users changes options.chatId for each user before the answers arrive
+        const chatId = options.chat_id ?? options.chatId;
         action()
             .then(response => {
+                if (chatId !== undefined) {
+                    this.blockedChats.delete(String(chatId));
+                }
                 // put chat id and message id to the object, that will be returned
                 // delete message command return only true in response,
                 // to return deleted message id and chat id the next if construction is used:
@@ -1822,6 +1877,10 @@ class Telegram extends Adapter {
                 this.log.error(
                     `Failed sending [${options.chatId ? 'chatId' : 'user'} - ${options.chatId ? options.chatId : options.user}]: ${error}`,
                 );
+                // 403: the user blocked the bot or the bot was removed from the chat - for the system health of admin
+                if (chatId !== undefined && error instanceof TelegramApiError && error.errorCode === 403) {
+                    this.blockedChats.add(String(chatId));
+                }
                 // If telegram was unreachable, queue the send so it can be retried on reconnect (issue #839).
                 // The original promise is still resolved right away so callers never block on the retry.
                 if (this.isRetryableSendError(error)) {
@@ -3449,6 +3508,8 @@ class Telegram extends Adapter {
                     if (this.protection[user]) {
                         delete this.protection[user];
                     }
+                    // the user knows the password: the wrong ones before were typos
+                    delete this.wrongPasswords[from.id];
                     this.storeUser(from.id, from.first_name, from.username ?? '');
 
                     if (!from.username) {
@@ -3470,6 +3531,11 @@ class Telegram extends Adapter {
                 this.gcInterval ||= this.setInterval(() => this.garbageCollector(), 60000);
 
                 this.log.warn(`Got invalid password from ${user}: ${m[1]}`);
+
+                // for the system health of admin: repeated wrong passwords are reported
+                const attempts = (this.wrongPasswords[from.id] ||= { name: user, times: [] });
+                attempts.name = user;
+                attempts.times = [...recentTimes(attempts.times, WRONG_PASSWORD_WINDOW_MS, now), now].slice(-100);
 
                 bot.api
                     .sendMessage({ chat_id: from.id, text: I18n.translate('Invalid password') })
@@ -3857,6 +3923,7 @@ class Telegram extends Adapter {
                     }
                 })
                 .catch(error => {
+                    this.checkTokenRejected(error);
                     this.log.error(`getMe Error:${error}`);
                     this.connectionState(false);
                 });
@@ -3872,6 +3939,17 @@ class Telegram extends Adapter {
             this.log.debug(`Polling conflict counter reset from ${this.pollingConflictCount} to 0`);
         }
         this.pollingConflictCount = 0;
+    }
+
+    /**
+     * Remembers for the system health of admin that telegram does not accept the token (401 Unauthorized)
+     *
+     * @param error the error of a request to telegram
+     */
+    private checkTokenRejected(error: unknown): void {
+        if (error instanceof TelegramApiError && error.errorCode === 401) {
+            this.tokenRejected = true;
+        }
     }
 
     /**
@@ -3937,6 +4015,11 @@ class Telegram extends Adapter {
                 let restartDelay: number;
                 if (error instanceof TelegramApiError && error.errorCode === 409) {
                     this.pollingConflictCount++;
+                    const now = Date.now();
+                    this.pollingConflicts = [
+                        ...recentTimes(this.pollingConflicts, POLLING_CONFLICT_WINDOW_MS, now),
+                        now,
+                    ];
                     const attemptNum = this.pollingConflictCount;
                     if (this.pollingConflictCount <= Telegram.POLLING_CONFLICT_QUICK_RETRY_ATTEMPTS) {
                         // Right after a restart, Telegram can take a moment to notice that a previous
@@ -3955,6 +4038,7 @@ class Telegram extends Adapter {
                             Math.floor(Math.random() * Telegram.POLLING_RESTART_JITTER_MS);
                     }
                 } else {
+                    this.checkTokenRejected(error);
                     this.log.error(`Polling stopped: ${error}.`);
                     restartDelay =
                         Telegram.POLLING_RESTART_MS + Math.floor(Math.random() * Telegram.POLLING_RESTART_JITTER_MS);

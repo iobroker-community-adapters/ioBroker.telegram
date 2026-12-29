@@ -60,8 +60,8 @@
   "scripts": {
     "test:package": "mocha test/package --exit",
     "test:integration": "mocha test/integration --exit",
-    "test:js": "echo skip",
-    "test": "npm run test:package",
+    "test:js": "mocha test/testHealth.js --exit",
+    "test": "npm run test:js && npm run test:package",
     "build:ts": "tsc -p tsconfig.build.json",
     "build:blockly": "tsc -p src-blockly/tsconfig.json && node src-blockly/build.mjs",
     "check": "tsc --noEmit -p tsconfig.json",

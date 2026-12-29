@@ -14,6 +14,7 @@ export const COMMANDS: { command: string; write: boolean }[] = [
     { command: 'delUser', write: true },
     { command: 'systemMessages', write: true },
     { command: 'delAllUser', write: true },
+    { command: 'getHealth', write: false },
 ];
 
 export const HELP = `ioBroker.telegram: a Telegram bot. It sends messages, pictures, files and locations to the users of the bot and
@@ -60,6 +61,8 @@ Commands (sendTo telegram.0):
 - sendNotification: for the notification-manager (sends the notification to the users that receive system
   messages); answer {sent}.
 - help: this text and the list of commands {help, commands: [{command, write}]}.
+- getHealth {lang?}: for the system health of admin: what is wrong now, e.g. a token that Telegram rejects;
+  answer [{check, severity, lens, subject?, title, message}] (empty if all is well).
 - adminuser, delUser, systemMessages, delAllUser: for the settings, not for agents.
 
 States (telegram.0.communicate.*): users (JSON: user id -> {firstName, userName, sysMessages}), chats (JSON: chat
