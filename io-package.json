@@ -370,6 +370,26 @@
       "native": {}
     },
     {
+      "_id": "communicate",
+      "type": "channel",
+      "common": {
+        "name": {
+          "en": "Communication",
+          "de": "Kommunikation",
+          "ru": "Обмен сообщениями",
+          "pt": "Comunicação",
+          "nl": "Communicatie",
+          "fr": "Communication",
+          "it": "Comunicazione",
+          "es": "Comunicación",
+          "pl": "Komunikacja",
+          "uk": "Спілкування",
+          "zh-cn": "通信"
+        }
+      },
+      "native": {}
+    },
+    {
       "_id": "communicate.request",
       "type": "state",
       "common": {
