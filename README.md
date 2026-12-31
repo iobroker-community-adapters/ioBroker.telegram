@@ -47,6 +47,7 @@ with `write` (whether the command has an effect, e.g. sends a message).
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (@Voodoo2man) Fixed the missing channel above communication data points.
 
 ### 6.6.2 (2026-12-04)
