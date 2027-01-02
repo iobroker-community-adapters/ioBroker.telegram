@@ -2,7 +2,7 @@
     "User:": "Użytkownik:",
     "Text:": "Tekst:",
     "Instance:": "Instancja:",
-    "Sends message via telegram": "Wysyła wiadomość przez telegram",
+    "Sends message via telegram": "Wysyła wiadomość przez Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Możesz użyć %s w tekście, aby wyświetlić bieżącą wartość wyzwalacza lub %id, aby wyświetlić identyfikator wyzwalanego obiektu"
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "W tekście %s oznacza aktualną wartość wyzwalacza, %id ID obiektu, który wyzwolił regułę, %name jego nazwę, a %old poprzednią wartość. Z liczbą miejsc po przecinku, np. %.1s lub %.2old, liczba jest zaokrąglana; separator dziesiętny zależy od ustawień systemu."
 }

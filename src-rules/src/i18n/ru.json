@@ -2,7 +2,7 @@
     "User:": "Пользователь:",
     "Text:": "Текст:",
     "Instance:": "Экземпляр:",
-    "Sends message via telegram": "Отправляет сообщение через телеграмм",
+    "Sends message via telegram": "Отправляет сообщение через Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Вы можете использовать %s в тексте, чтобы отобразить текущее значение триггера, или %id, чтобы отобразить идентификатор сработавшего объекта."
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "В тексте %s означает текущее значение триггера, %id — ID сработавшего объекта, %name — его имя, %old — предыдущее значение. С числом знаков после запятой, например %.1s или %.2old, число округляется; десятичный разделитель берётся из настроек системы."
 }

@@ -1,8 +1,8 @@
 {
     "User:": "Користувач:",
     "Text:": "Текст:",
-    "Instance:": "Примірник:",
-    "Sends message via telegram": "Надсилає повідомлення через телеграм",
+    "Instance:": "Екземпляр:",
+    "Sends message via telegram": "Надсилає повідомлення через Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Ви можете використовувати %s в тексті, щоб відобразити поточне значення тригера, або %id, щоб відобразити ідентифікатор об'єкта, що спрацював."
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "У тексті %s означає поточне значення тригера, %id — ID об’єкта, що спрацював, %name — його назву, %old — попереднє значення. З кількістю знаків після коми, наприклад %.1s або %.2old, число округлюється; десятковий роздільник відповідає налаштуванню системи."
 }

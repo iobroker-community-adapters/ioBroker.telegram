@@ -2,7 +2,7 @@
     "User:": "User:",
     "Text:": "Text:",
     "Instance:": "Instance:",
-    "Sends message via telegram": "Sends message via telegram",
+    "Sends message via telegram": "Sends a message via Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "You can use %s in the text to display current trigger value or %id to display the triggered object ID"
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Use %s in the text for the current trigger value, %id for the ID of the triggered object, %name for its name or %old for the previous value. With a number of decimal places like %.1s or %.2old, a number is rounded; the decimal separator follows the system setting."
 }

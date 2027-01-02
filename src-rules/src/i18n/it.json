@@ -1,8 +1,8 @@
 {
     "User:": "Utente:",
     "Text:": "Testo:",
-    "Instance:": "Esempio:",
-    "Sends message via telegram": "Invia messaggio tramite telegramma",
+    "Instance:": "Istanza:",
+    "Sends message via telegram": "Invia un messaggio tramite Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "È possibile utilizzare %s nel testo per visualizzare il valore di attivazione corrente o %id per visualizzare l'ID oggetto attivato"
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Nel testo %s sta per il valore attuale del trigger, %id per l'ID dell'oggetto che ha attivato la regola, %name per il suo nome e %old per il valore precedente. Con un numero di cifre decimali come %.1s o %.2old un numero viene arrotondato; il separatore decimale segue l'impostazione di sistema."
 }

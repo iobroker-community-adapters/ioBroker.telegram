@@ -1,8 +1,8 @@
 {
     "User:": "Gebruiker:",
     "Text:": "Tekst:",
-    "Instance:": "Voorbeeld:",
-    "Sends message via telegram": "Stuurt bericht via telegram",
+    "Instance:": "Instantie:",
+    "Sends message via telegram": "Verzendt een bericht via Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "U kunt %s in de tekst gebruiken om de huidige triggerwaarde weer te geven of %id om de getriggerde object-ID weer te geven"
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "In de tekst staat %s voor de huidige triggerwaarde, %id voor de ID van het triggerende object, %name voor de naam ervan en %old voor de vorige waarde. Met een aantal decimalen zoals %.1s of %.2old wordt een getal afgerond; het decimaalteken volgt de systeeminstelling."
 }
