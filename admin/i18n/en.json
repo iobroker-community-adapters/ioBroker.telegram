@@ -21,7 +21,7 @@
     "Messages": "Messages",
     "Photos and videos to the assistant": "Photos and videos to the assistant",
     "Photos go to the assistant with their caption as the question. Videos are stored in the file storage of this instance (folder assistant) and only their place goes along.": "Photos go to the assistant with their caption as the question. Videos are stored by this instance (folder assistant) and only their location is sent along.",
-    "Polling": "Polling",
+    "Polling": "Long polling",
     "Proxy host": "Proxy host",
     "Proxy login": "Proxy username",
     "Proxy password": "Proxy password",

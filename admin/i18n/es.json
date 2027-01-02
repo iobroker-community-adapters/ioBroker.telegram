@@ -21,7 +21,7 @@
     "Messages": "Mensajes",
     "Photos and videos to the assistant": "Fotos y vídeos al asistente",
     "Photos go to the assistant with their caption as the question. Videos are stored in the file storage of this instance (folder assistant) and only their place goes along.": "Las fotos van al asistente con su pie de foto como pregunta. Los vídeos los guarda esta instancia (carpeta assistant) y solo se envía su ubicación.",
-    "Polling": "Polling",
+    "Polling": "Long polling",
     "Proxy host": "Host del proxy",
     "Proxy login": "Usuario del proxy",
     "Proxy password": "Contraseña del proxy",

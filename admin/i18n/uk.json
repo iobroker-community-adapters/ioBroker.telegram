@@ -21,7 +21,7 @@
     "Messages": "Повідомлення",
     "Photos and videos to the assistant": "Фото й відео асистенту",
     "Photos go to the assistant with their caption as the question. Videos are stored in the file storage of this instance (folder assistant) and only their place goes along.": "Фото надсилаються асистенту з підписом як запитанням. Відео зберігає цей екземпляр (папка assistant), і передається лише їхнє розташування.",
-    "Polling": "Polling",
+    "Polling": "Long polling",
     "Proxy host": "Хост проксі",
     "Proxy login": "Ім’я користувача проксі",
     "Proxy password": "Пароль проксі",

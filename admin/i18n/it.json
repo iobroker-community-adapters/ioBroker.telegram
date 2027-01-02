@@ -21,7 +21,7 @@
     "Messages": "Messaggi",
     "Photos and videos to the assistant": "Foto e video all'assistente",
     "Photos go to the assistant with their caption as the question. Videos are stored in the file storage of this instance (folder assistant) and only their place goes along.": "Le foto vanno all'assistente con la loro didascalia come domanda. I video vengono salvati da questa istanza (cartella assistant) e viene inviata solo la loro posizione.",
-    "Polling": "Polling",
+    "Polling": "Long polling",
     "Proxy host": "Host proxy",
     "Proxy login": "Nome utente proxy",
     "Proxy password": "Password proxy",

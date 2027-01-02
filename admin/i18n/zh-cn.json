@@ -21,7 +21,7 @@
     "Messages": "消息",
     "Photos and videos to the assistant": "将照片和视频发给助手",
     "Photos go to the assistant with their caption as the question. Videos are stored in the file storage of this instance (folder assistant) and only their place goes along.": "照片连同其说明文字（作为问题）发送给助手。视频由此实例存储（文件夹 assistant），只发送其存储位置。",
-    "Polling": "轮询",
+    "Polling": "长轮询",
     "Proxy host": "代理主机",
     "Proxy login": "代理用户名",
     "Proxy password": "代理密码",

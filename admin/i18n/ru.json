@@ -21,7 +21,7 @@
     "Messages": "Сообщения",
     "Photos and videos to the assistant": "Фото и видео ассистенту",
     "Photos go to the assistant with their caption as the question. Videos are stored in the file storage of this instance (folder assistant) and only their place goes along.": "Фото отправляются ассистенту с подписью в качестве вопроса. Видео сохраняются этим экземпляром (папка assistant), и передаётся только их расположение.",
-    "Polling": "Polling",
+    "Polling": "Long polling",
     "Proxy host": "Хост прокси",
     "Proxy login": "Имя пользователя прокси",
     "Proxy password": "Пароль прокси",
