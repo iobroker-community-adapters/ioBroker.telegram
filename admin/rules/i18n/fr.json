@@ -1,8 +1,8 @@
 {
-    "User:": "Utilisateur:",
-    "Text:": "Texte:",
-    "Instance:": "Exemple:",
-    "Sends message via telegram": "Envoie un message par télégramme",
+    "User:": "Utilisateur :",
+    "Text:": "Texte :",
+    "Instance:": "Instance :",
+    "Sends message via telegram": "Envoie un message via Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Vous pouvez utiliser %s dans le texte pour afficher la valeur de déclenchement actuelle ou %id pour afficher l'ID de l'objet déclenché"
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Dans le texte, %s représente la valeur actuelle du déclencheur, %id l'ID de l'objet déclencheur, %name son nom et %old la valeur précédente. Avec un nombre de décimales comme %.1s ou %.2old, un nombre est arrondi ; le séparateur décimal suit le réglage du système."
 }

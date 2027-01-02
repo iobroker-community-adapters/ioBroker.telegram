@@ -2,7 +2,7 @@
     "User:": "Benutzer:",
     "Text:": "Text:",
     "Instance:": "Instanz:",
-    "Sends message via telegram": "Sendet Nachricht per Telegramm",
+    "Sends message via telegram": "Sendet eine Nachricht über Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Sie können %s im Text verwenden, um den aktuellen Triggerwert anzuzeigen, oder %id, um die ID des ausgelösten Objekts anzuzeigen"
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Im Text steht %s für den aktuellen Triggerwert, %id für die ID des auslösenden Objekts, %name für seinen Namen und %old für den vorherigen Wert. Mit einer Anzahl Nachkommastellen wie %.1s oder %.2old wird eine Zahl gerundet; das Dezimaltrennzeichen folgt der Systemeinstellung."
 }

@@ -1,6 +1,6 @@
 {
-    "telegram": "telegram",
-    "telegram_anyInstance": "all instances",
+    "telegram": "Telegram",
+    "telegram_anyInstance": "All instances",
     "telegram_ask": "ask via Telegram",
     "telegram_ask_answer": "Answer",
     "telegram_ask_answers": "Answers",
@@ -8,10 +8,10 @@
     "telegram_call": "call via Telegram",
     "telegram_call_repeats": "Repeats",
     "telegram_call_system": "System language",
-    "telegram_call_tooltip": "Call via Telegram and say some text",
-    "telegram_chatid": "Recipient (Chat-ID, optional)",
+    "telegram_call_tooltip": "Call via Telegram and read out a text",
+    "telegram_chatid": "Recipient (chat ID, optional)",
     "telegram_disable_web_preview": "disable web preview",
-    "telegram_escaping": "Escape chars",
+    "telegram_escaping": "escape special characters",
     "telegram_log": "log level",
     "telegram_log_debug": "debug",
     "telegram_log_error": "error",
@@ -21,7 +21,7 @@
     "telegram_message": "message",
     "telegram_parsemode_default": "default",
     "telegram_silent": "without notification",
-    "telegram_threadid": "Topic (Thread-ID, optional)",
-    "telegram_tooltip": "Send message to telegram",
-    "telegram_username": "Recipient (Username, optional)"
+    "telegram_threadid": "Topic (thread ID, optional)",
+    "telegram_tooltip": "Send a message via Telegram",
+    "telegram_username": "Recipient (username, optional)"
 }

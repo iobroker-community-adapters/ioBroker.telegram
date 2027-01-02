@@ -2,7 +2,7 @@
     "User:": "用户：",
     "Text:": "文本：",
     "Instance:": "实例：",
-    "Sends message via telegram": "通过电报发送消息",
+    "Sends message via telegram": "通过 Telegram 发送消息",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "您可以在文本中使用 %s 显示当前触发值或使用 %id 显示触发对象 ID"
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "在文本中，%s 表示当前触发值，%id 表示触发对象的 ID，%name 表示其名称，%old 表示先前的值。加上小数位数（如 %.1s 或 %.2old）时，数字会被四舍五入；小数分隔符遵循系统设置。"
 }

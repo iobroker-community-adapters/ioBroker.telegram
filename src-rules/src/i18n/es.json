@@ -2,7 +2,7 @@
     "User:": "Usuario:",
     "Text:": "Texto:",
     "Instance:": "Instancia:",
-    "Sends message via telegram": "Envía mensaje por telegrama",
+    "Sends message via telegram": "Envía un mensaje a través de Telegram",
     "Telegram": "Telegram",
-    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "Puede usar %s en el texto para mostrar el valor de activación actual o %id para mostrar el ID del objeto activado"
+    "You can use %s in the text to display current trigger value or %id to display the triggered object ID": "En el texto, %s es el valor actual del disparador, %id el ID del objeto que dispara, %name su nombre y %old el valor anterior. Con un número de decimales como %.1s o %.2old, el número se redondea; el separador decimal sigue la configuración del sistema."
 }
